@@ -1,42 +1,224 @@
+body {
+  background-color: #493628;
+}
+
 #root {
-  max-width: 1280px;
+  width: 400px;
   margin: 0 auto;
   padding: 2rem;
+
+  background-color: #ab886d;
+  color: #e4e0e1;
+}
+p {
+  margin: 0;
+  padding: 0;
+}
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+form > div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border: 2px solid #d6c0b3;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+legend {
+  font-size: 24px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.imput-style {
+  width: 350px;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.radio-style,
+.check-style {
+  cursor: pointer;
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.radiomark {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background-color: #eee;
+  border-radius: 50%;
+}
+.radio-container-style:hover input ~ .radiomark {
+  background-color: #ccc;
+}
+.radio-container-style input:checked ~ .radiomark {
+  background-color: #493628;
+}
+.radiomark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+.radio-container-style input:checked ~ .radiomark:after {
+  display: block;
+}
+.radio-container-style .radiomark:after {
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+}
+.radio-container-style {
+  display: block;
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.check-container-style {
+  padding: 0;
+  margin: 0;
+  height: 20px;
+  width: 100%;
+}
+.check-label-style {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: start;
+}
+input:checked ~ .check-label-style {
+  background-color: #d6c0b3;
+  color: #493628;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.mode-container {
+  height: 22px;
+  display: flex;
+  gap: 15px;
+}
+.technology-container {
+  display: flex;
+  flex-direction: column;
 }
 
-.card {
-  padding: 2em;
+.add-btn {
+  margin: 0 auto;
+  height: 30px;
+  background-color: #d6c0b3;
+  color: #493628;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0px 0px 4px 0px rgba(66, 68, 90, 1);
+}
+.add-btn:hover,
+.add-btn:focus {
+  background-color: #493628;
+  color: #d6c0b3;
+}
+.delete-btn {
+  margin: 0 auto;
+  height: 25px;
+  background-color: #d6c0b3;
+  color: #493628;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0px 0px 4px 0px rgba(66, 68, 90, 1);
+}
+.delete-btn:hover,
+.delete-btn:focus {
+  background-color: #493628;
+  color: #d6c0b3;
 }
 
-.read-the-docs {
-  color: #888;
+.submit-btn {
+  margin: 0 auto;
+  height: 35px;
+  width: 100%;
+  background-color: #d6c0b3;
+  color: #493628;
+  border-radius: 5px;
+  border: none;
+  box-shadow: 0px 0px 4px 0px rgba(66, 68, 90, 1);
+}
+.submit-btn:hover,
+.submit-btn:focus {
+  background-color: #493628;
+  color: #d6c0b3;
+}
+.experience-container {
+  display: flex;
+  flex-direction: column;
+}
+.experience {
+  display: flex;
+  gap: 5px;
+  height: 25px;
+}
+.experience-error-container {
+  height: 25px;
+  display: flex;
+  gap: 5px;
+}
+.experience-error {
+  display: flex;
+  width: 153px;
+  height: 12px;
+  color: red;
+  font-size: 8px;
+  margin: 0;
+  padding: 0;
+}
+select {
+  height: 25px;
+  border-radius: 5px;
+}
+.error {
+  display: flex;
+  height: 12px;
+  color: red;
+  font-size: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.summaryContainer {
+  width: 100%;
+}
+.main-title {
+  color: #493628;
+  margin: 0 0 20px;
+}
+.section-title {
+  color: #493628;
+  margin: 20px 0 0;
+}
+
+.technology-list,
+.cours-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.user-data-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+img {
+  width: 200px;
+  object-fit: contain;
 }
